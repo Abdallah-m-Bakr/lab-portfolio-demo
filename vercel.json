@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "backend/{prisma/migrations/**,node_modules/.prisma/client/*rhel*,node_modules/@electric-sql/pglite/dist/{*.wasm,*.data,pg_trgm.tar.gz},dist/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "/api/index?route=:path*"
+    },
+    {
+      "source": "/((?!api/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -14,4 +14,5 @@ async function seed(){
   }
  });
 }
-seed().catch(()=>{console.error('Could not initialise sample records');process.exitCode=1}).finally(()=>db.$disconnect());
+module.exports.prepare=async()=>{try{await seed()}finally{await db.$disconnect()}};
+if(require.main===module)module.exports.prepare().catch(()=>{console.error('Could not initialise sample records');process.exitCode=1});
