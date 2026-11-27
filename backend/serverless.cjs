@@ -28,10 +28,16 @@ module.exports=async(req,res)=>{
   ready??=createApp();
   const express=await ready;
   const url=new URL(req.url,'http://localhost');
+  const route=url.searchParams.get('route');
   if(url.pathname==='/api/index'||url.pathname==='/api/index.js'){
-   const route=url.searchParams.get('route')||'health';url.searchParams.delete('route');
-   req.url='/api/v1/'+route+url.search;
+   url.pathname='/api/v1/'+(route||'health');
   }
+  // Vercel forwards its rewrite captures alongside the visitor's own query.
+  for(const key of ['route','path']){
+   url.searchParams.delete(key);
+   if(req.query) delete req.query[key];
+  }
+  req.url=url.pathname+url.search;
   return express(req,res);
  }catch(err){console.error('Demo initialization failed',err.message);res.statusCode=503;return res.end('Demo temporarily unavailable');}
 };
