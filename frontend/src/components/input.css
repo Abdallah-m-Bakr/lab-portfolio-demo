@@ -1,0 +1,131 @@
+/* Field shell shared by Input/SearchField/Select/DateRangeField (§7). */
+
+.lms-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.lms-field__line {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--lh-small);
+  color: var(--color-text-muted);
+  min-block-size: var(--lh-small);
+  transition: color 150ms var(--ease-standard);
+}
+
+.lms-field__line--error {
+  color: var(--color-error);
+}
+
+.lms-input__label {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  line-height: var(--lh-body);
+}
+
+.lms-input__required {
+  color: var(--color-error);
+  margin-inline-start: 2px;
+  font-weight: var(--font-weight-bold);
+}
+
+.lms-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lms-input {
+  block-size: var(--size-control-md);
+  padding-inline: var(--space-3);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  min-inline-size: 0;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+
+.lms-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.lms-input:hover:not(:disabled) {
+  border-color: var(--color-border);
+  background: var(--color-surface-hover);
+}
+
+.lms-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.lms-input:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-border);
+}
+
+.lms-input--invalid {
+  border-color: var(--color-error);
+}
+
+/* ---- Unified related-field row (wave-2 layout review, DR-65) ----
+ * Fields grouped by meaning share ONE row on wide screens and collapse
+ * column-by-column when the comfortable minimum (≈200px each) no longer
+ * fits — 3–4 columns on desktop, fewer on tablet, one on mobile. Every
+ * form screen + dialog uses this so gap/height/width stay identical. */
+.lms-form-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: start;
+}
+
+/* input shells must never force a track wider than its share (min-content
+ * safety — labels/helpers wrap, controls shrink) */
+.lms-form-grid > * {
+  min-width: 0;
+}
+
+/* hidden-but-labeled variant (icon-only toolbar fields etc.) */
+.lms-input__label--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lms-input {
+    transition: none;
+  }
+}
+
+/* QA6 campaign: the explicit «اختياري» chip beside optional labels — muted,
+ * never mistaken for the red required asterisk. */
+.lms-input__optional {
+  margin-inline-start: var(--space-2);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}

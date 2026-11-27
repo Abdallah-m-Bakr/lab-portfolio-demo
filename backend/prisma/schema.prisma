@@ -1,0 +1,157 @@
+// Laboratory Management System — Prisma schema (Phase 02).
+//
+// Authoritative reference: ARCHITECTURE.md §5.2 (approved baseline).
+// Conventions (SRS §1.4): money is exact Decimal(12,2) serialized as strings
+// over the API; timestamps are UTC `timestamptz`; IDs are BigInt serialized
+// as strings; NO global uniqueness on customer name/phone or analysis
+// name/price (BR-02/BR-04). The single deliberate exception is
+// `PaymentMethod.code` (stable machine identifier, DR-07 revision).
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Payment methods (rev. 2026-10-18, DECISIONS DR-07 rev): operator-extensible
+// runtime reference records, NOT a fixed enum (the UI exposes an "Add Payment
+// Method" action).
+// Default seeds: CASH (نقدًا), INSTAPAY (إنستاباي), VODAFONE_CASH (فودافون كاش).
+// Phase 02 finalizes the column set of this reference table.
+model PaymentMethod {
+  id        BigInt    @id @default(autoincrement())
+  code      String    @unique
+  name      String    @db.VarChar(64)
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  payments  Payment[]
+}
+
+model Customer {
+  id        BigInt   @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  phone     String   @db.VarChar(32)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+  visits    Visit[]
+
+  @@index([name])
+  @@index([phone])
+}
+
+model Visit {
+  id         BigInt   @id @default(autoincrement())
+  visitAt    DateTime @db.Timestamptz(6)
+  customerId BigInt
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(6)
+
+  // Wave: per-visit operational fields (NOT customer-file fields — the
+  // customer keeps only name+phone; age/doctor belong to each visit so a new
+  // visit never rewrites historical visit data).
+  doctorName      String?  @db.VarChar(255)
+  patientAge      Int?
+  // Operator age-components brief: the age is recorded as normalized
+  // years/months/days components (years rides the legacy patientAge column;
+  // months/days are additive nullable Ints — legacy rows keep years with
+  // NULL sub-units, nothing is rewritten).
+  patientAgeMonths Int?
+  patientAgeDays   Int?
+  // Gender brief: patient gender for THIS visit — stable machine codes
+  // ('male' | 'female', set from the new-visit form); NULL on legacy rows.
+  gender           String?  @db.VarChar(16)
+  // Wave: operator-approved final total (money, optional). When set it is the
+  // authoritative visit total overriding the priced-items sum (DR-52).
+  manualTotal     Decimal? @db.Decimal(12, 2)
+  // Wave: idempotency key for the create-visit(+first payment) submission —
+  // repeated submits with the same key return the SAME visit (FR-UX-008).
+  clientRequestId String?  @unique @db.VarChar(64)
+
+  lineItems          AnalysisLineItem[]
+  payments           Payment[]
+  adjustments        VisitAdjustment[]
+  paymentSubmissions PaymentSubmission[]
+
+  @@index([visitAt])
+  @@index([customerId, visitAt(sort: Desc)])
+}
+
+model AnalysisLineItem {
+  id        BigInt   @id @default(autoincrement())
+  visitId   BigInt
+  visit     Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  name      String   @db.VarChar(255)
+  // Wave: optional price (FR-UX-002) — an unpriced item never blocks visit
+  // creation; it is never silently treated as 0 (DR-53).
+  price     Decimal? @db.Decimal(12, 2)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([visitId])
+  @@index([name])
+}
+
+// Wave (DR-52): settlement ledger — operator-approved outstanding reductions
+// that are NOT cash payments (discount/compensation/write-off). They never
+// appear in the collections (payments) axis; outstanding is re-derived
+// everywhere as visitTotal − Σpayments − Σadjustments.
+model VisitAdjustment {
+  id        BigInt   @id @default(autoincrement())
+  visitId   BigInt
+  visit     Visit    @relation(fields: [visitId], references: [id], onDelete: Restrict)
+  amount    Decimal  @db.Decimal(12, 2)
+  note      String?  @db.VarChar(255)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([visitId])
+}
+
+model Payment {
+  id           BigInt             @id @default(autoincrement())
+  visitId      BigInt
+  visit        Visit              @relation(fields: [visitId], references: [id], onDelete: Restrict)
+  amount       Decimal            @db.Decimal(12, 2)
+  paidAt       DateTime           @db.Timestamptz(6)
+  method       PaymentMethod      @relation(fields: [methodId], references: [id])
+  methodId     BigInt
+  // Completion wave (DR-69): the logical payment submission this row belongs
+  // to (single OR mixed split). Null for legacy/keyless rows — additive, safe.
+  submission   PaymentSubmission? @relation(fields: [submissionId], references: [id], onDelete: Restrict)
+  submissionId BigInt?
+  createdAt    DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime           @updatedAt @db.Timestamptz(6)
+
+  @@index([visitId])
+  @@index([paidAt])
+  @@index([submissionId])
+}
+
+// Completion wave (DR-69): idempotency ledger for payment submissions. One row
+// per logical POST /visits/:id/payments carrying a clientRequestId — a retried
+// submission with the same key replays the ORIGINAL payment rows (single or
+// mixed), never a second charge. Purely additive: existing/keyless rows are
+// untouched.
+model PaymentSubmission {
+  id              BigInt   @id @default(autoincrement())
+  clientRequestId String   @unique @db.VarChar(64)
+  visitId         BigInt
+  // The idempotency ledger is meaningless without its visit: it CASCADEs away
+  // with the visit (the PAYMENTS keep their deliberate Restrict — financial
+  // history still blocks visit deletion, DR-04).
+  visit           Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  // 1 = single-method submission (replays the single-payment envelope);
+  // >1 = mixed split (replays the submission envelope).
+  portionCount    Int
+  createdAt       DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @db.Timestamptz(6)
+
+  payments Payment[]
+
+  @@index([visitId])
+}

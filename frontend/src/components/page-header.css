@@ -1,0 +1,35 @@
+/* PageHeader (DESIGN_SYSTEM §7). */
+
+.lms-page-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.lms-page-header__titles {
+  min-inline-size: 0;
+}
+
+.lms-page-header__title {
+  margin: 0;
+  font-size: var(--font-size-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.lms-page-header__subtitle {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--lh-small);
+  color: var(--color-text-muted);
+}
+
+.lms-page-header__actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}

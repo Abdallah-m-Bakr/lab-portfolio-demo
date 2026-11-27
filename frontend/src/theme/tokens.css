@@ -1,0 +1,170 @@
+/*
+ * LMS design tokens — the ONLY source of color/spacing/motion values for
+ * components (DESIGN_SYSTEM.md §2/§6, NFR-UI-001). Values are copied exactly
+ * from the approved §2 palette for both themes; component code consumes the
+ * var(--*) tokens and never hardcodes colors.
+ *
+ * Conventions:
+ * - `:root[data-theme='light']` / `':root[data-theme='dark']'` semantic sets.
+ * - `--color-surface-hover`: alias of the §2-approved values (light #F1F5F9 — the
+ *   slate-100 already used by disabled surfaces; dark #253148 = the approved
+ *   elevated surface). Used by on-surface data affordances (nav links, input
+ *   hover, table rows, skeleton) per §2/§7.
+ * - `--color-overlay`: the §7 dialog "60% black" scrim, expressed once here so
+ *   component code stays literal-free.
+ * - Interaction ramp (DR-35, review round 2): hover/active tokens for every
+ *   solid variant (primary-active, secondary-active, danger-hover/-active) and
+ *   a tint family for transparent controls (tint/tint-strong, used by
+ *   outline/ghost/idle icon buttons and clear-dialog dismissals). Rule: light
+ *   theme darkens on hover, dark theme brightens; every ramp member keeps its
+ *   foreground at WCAG 2.2 AA (≥ 4.5:1). Values stay on the approved palette
+ *   steps (slate/teal/red).
+ */
+
+:root[data-theme='light'] {
+  /* §2 light palette (exact values) */
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-active: #134e4a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #475569;
+  --color-secondary-hover: #334155;
+  --color-secondary-active: #1e293b;
+  /* Completion of the §2 pair pattern (dark defines secondary-foreground);
+     value is the already-approved white (same as primary-foreground). */
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #7c3aed;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  /* DR-35: transparent-control hover/active fill (seen against both the
+   * #F8FAFC background and the #FFFFFF surface — 1.05:1 would vanish). */
+  --color-tint: #e2e8f0;
+  --color-tint-strong: #cbd5e1;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  /* Stronger amber for small emphasized text (outstanding pill): keeps ≥4.5:1
+   * over the tinted pill background in the light theme (a14 axe). */
+  --color-warning-strong: #92400e;
+  --color-error: #b91c1c;
+  /* DR-35: light danger darkens two passes on hover/press; white stays ≥ 8:1. */
+  --color-danger-hover: #991b1b;
+  --color-danger-active: #7f1d1d;
+  --color-info: #1d4ed8;
+  --color-focus: #0f766e;
+  /* Link color (Phase 08 A-14: anchors kept the UA default blue, which fails
+   * contrast in dark theme). Alias of the approved --color-info pair: blue-600
+   * on light surfaces, blue-400 on dark surfaces — ≥ 4.5:1 on every surface
+   * color of the theme. */
+  --color-link: #1d4ed8;
+  --color-disabled-bg: #f1f5f9;
+  --color-disabled-text: #94a3b8;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  /* shadow (§2/§7: --shadow-1 is the only decorative elevation) */
+  --shadow-1: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme='dark'] {
+  /* §2 dark palette (exact values) */
+  --color-primary: #14b8a6;
+  --color-primary-hover: #2dd4bf;
+  --color-primary-active: #0d9488;
+  --color-primary-foreground: #0f172a;
+  --color-secondary: #94a3b8;
+  --color-secondary-hover: #cbd5e1;
+  --color-secondary-active: #e2e8f0;
+  --color-secondary-foreground: #0f172a;
+  --color-accent: #a78bfa;
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-elevated: #253148;
+  --color-surface-hover: #253148;
+  /* DR-35: transparent-control hover/active fill (visible against both the
+   * #0F172A background and the #1E293B surface). */
+  --color-tint: #334155;
+  --color-tint-strong: #475569;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-warning-strong: #fbbf24;
+  --color-error: #f87171;
+  /* DR-35: dark danger ramps brighter on hover (red-300) and presses back to
+   * the red-400 base; both keep ≥ 4.5:1 for the #1E293B foreground. */
+  --color-danger-hover: #fca5a5;
+  --color-danger-active: #f87171;
+  --color-info: #60a5fa;
+  --color-focus: #2dd4bf;
+  /* Link color (Phase 08 A-14): alias of the approved --color-info pair, ≥ 4.5:1
+   * on #0F172A / #1E293B / #253148. */
+  --color-link: #60a5fa;
+  --color-disabled-bg: #1e293b;
+  --color-disabled-text: #64748b;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- theme-independent tokens ---- */
+:root {
+  /* motion (§6) */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* typography (§3): Inter covers Latin/English runs, IBM Plex Sans Arabic
+     covers Arabic glyphs; both bundled locally via @fontsource (OFL) in
+     theme/fonts.ts — NO runtime CDN (NFR-OFFLINE-001, A-02). */
+  --font-sans: 'Inter', 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-h1: 24px;
+  --lh-h1: 32px;
+  --font-size-h2: 20px;
+  --lh-h2: 28px;
+  --font-size-h3: 16px;
+  --lh-h3: 24px;
+  --font-size-body: 14px;
+  --lh-body: 22px;
+  --font-size-small: 12px;
+  --lh-small: 18px;
+
+  /* spacing scale (8px system used across §7 measures) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* radii (§7: controls 8px, cards/dialogs 12px) */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* control metrics (§7) */
+  --size-control-md: 36px;
+  --size-control-sm: 32px;
+  --size-control-lg: 40px;
+  --size-row: 44px;
+
+  /* icon system (§10, DR-26) */
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-gap: 8px;
+
+  /* layout */
+  --sidebar-width: 232px;
+}

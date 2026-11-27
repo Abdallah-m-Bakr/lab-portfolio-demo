@@ -1,0 +1,39 @@
+/* ErrorState (DESIGN_SYSTEM §7): icon + title + description + Retry. */
+
+.lms-error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+}
+
+.lms-error-state__icon {
+  display: inline-flex;
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--color-error);
+  background: var(--color-surface-hover);
+}
+
+.lms-error-state__title {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.lms-error-state__desc {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.lms-error-state__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

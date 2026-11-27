@@ -1,0 +1,18 @@
+/*
+ * Analysis-search screen (Phase 07) — composition/measure only; every value
+ * consumes tokens.css (no color literals in component CSS).
+ */
+
+.lms-search-toolbar {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lms-search-toolbar .lms-daterange {
+  max-inline-size: min(640px, 100%);
+}
+
+/* Applied-range note that survives print (companion of print.css). */
+.lms-applied-note {
+  margin: 0;
+}

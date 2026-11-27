@@ -1,0 +1,140 @@
+/* Toast (DESIGN_SYSTEM §7): bottom-center stack, 4 variants colored by their
+ * semantic tokens (success/warning/error/info), slide-in from block-end per
+ * §6, polite announcements. Colors only via tokens (NFR-UI-001). */
+
+.lms-toast-region {
+  position: fixed;
+  inset-block-end: var(--space-5);
+  /* Logical centering both directions: inset-inline 0 + auto margins.
+   * (The former `inset-inline-start: 50%` + `translate: -50% 0` combo only
+   * centers in LTR — in RTL it shoved the (visible) toasts half off-screen,
+   * caught in the Phase 04 review's measured responsive pass.) */
+  inset-inline: 0;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  z-index: 60;
+  inline-size: min(420px, calc(100vw - var(--space-4) * 2));
+  pointer-events: none;
+}
+
+.lms-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  inline-size: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  box-shadow: var(--shadow-1);
+  font-size: var(--font-size-body);
+  line-height: var(--lh-body);
+  pointer-events: auto;
+  animation: lms-toast-in var(--dur-base) var(--ease-standard);
+}
+
+.lms-toast--exiting {
+  animation: lms-toast-out var(--dur-fast) var(--ease-exit);
+}
+
+.lms-toast__icon {
+  flex: none;
+}
+
+.lms-toast__message {
+  flex: 1;
+  min-width: 0;
+}
+
+.lms-toast__dismiss {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.lms-toast__dismiss:hover {
+  background: var(--color-tint);
+  color: var(--color-text);
+}
+
+.lms-toast__dismiss:active {
+  background: var(--color-tint-strong);
+}
+
+.lms-toast__dismiss:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+/* §2 semantic-use rules: variant accents use their semantic token — never
+ * decorative; a small inline-start stripe carries the variant. */
+.lms-toast--success .lms-toast__icon {
+  color: var(--color-success);
+}
+
+.lms-toast--warning .lms-toast__icon {
+  color: var(--color-warning);
+}
+
+.lms-toast--error .lms-toast__icon {
+  color: var(--color-error);
+}
+
+.lms-toast--info .lms-toast__icon {
+  color: var(--color-info);
+}
+
+@keyframes lms-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lms-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lms-toast,
+  .lms-toast--exiting {
+    animation: none;
+  }
+}
+
+/* Mobile (≤767px): the same bottom overlay family as the fixed nav bar —
+ * a fixed bottom-anchored region. At the default 24px inset the stack is
+ * painted over the bottom nav; raise it onto the shared nav inset so toasts
+ * rest ABOVE the bar instead of covering it (or being covered, viewport
+ * permitting). The var is owned by navigation.css's bottom-bar mode. */
+@media (max-width: 767px) {
+  .lms-toast-region {
+    inset-block-end: var(--lms-bottom-nav-inset, calc(72px + env(safe-area-inset-bottom, 0px)));
+  }
+}

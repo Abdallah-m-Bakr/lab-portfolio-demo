@@ -1,0 +1,75 @@
+/**
+ * State-driven totals band (wave): amber unresolved-total notice + manual-total
+ * label + settlements slot. Tokens come from the root design system; this file
+ * only composes the band layout so every screen (visit record, reports) shows
+ * the SAME state honestly.
+ */
+
+.lms-totals-band {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 10px);
+  padding: var(--space-3);
+  background: var(--color-card-bg, transparent);
+}
+
+.lms-totals-band--partial {
+  border-color: var(--color-warning);
+}
+
+.lms-totals-band__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.lms-totals-band__hint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.lms-total-chip-row {
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.lms-total-chip {
+  display: inline-block;
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: 700;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  line-height: 1.5;
+}
+
+.lms-total-chip--partial {
+  color: var(--color-warning);
+}
+
+.lms-total-chip--manual {
+  color: var(--color-info, var(--color-primary));
+}
+
+/* Completion DR-66 — outstanding-balance table cell. A positive remaining
+ * amount is EMPHASIZED (warning color, bold, soft warning background) so
+ * open balances are identifiable at a glance in light AND dark themes; a
+ * zero balance is muted. Colors ride the root design tokens only. */
+.lms-outstanding {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0 var(--space-2);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.lms-outstanding--due {
+  color: var(--color-warning-strong, var(--color-warning));
+  background: color-mix(in srgb, var(--color-warning) 14%, transparent);
+  font-weight: 700;
+}
+
+.lms-outstanding--settled {
+  color: var(--color-text-muted, inherit);
+  font-weight: 500;
+}

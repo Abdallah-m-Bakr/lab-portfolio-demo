@@ -1,0 +1,33 @@
+/* EmptyState (DESIGN_SYSTEM §7): illustrative icon only + title + desc. */
+
+.lms-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+}
+
+.lms-empty__icon {
+  display: inline-flex;
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  background: var(--color-surface-hover);
+}
+
+.lms-empty__title {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.lms-empty__desc {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}

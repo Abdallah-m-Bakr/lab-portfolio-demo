@@ -1,0 +1,27 @@
+/* Global search page (wave FR-UX-006): one toolbar + stacked per-category
+ * result sections; each section heading carries the EXACT same-filter total
+ * (and how many rows are shown) so the bounded listing is honest about size. */
+
+.lms-global-search__toolbar {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.lms-global-search__sections {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lms-global-search__section {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lms-global-search__count {
+  display: inline-block;
+  margin-inline-start: var(--space-3);
+  font-weight: 400;
+  color: var(--color-text-muted, var(--color-text));
+  font-size: var(--font-size-sm, 0.875rem);
+}

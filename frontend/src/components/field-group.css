@@ -1,0 +1,58 @@
+/* FieldGroup: collapsible logical form section (wave-2 layout review). */
+
+.lms-field-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lms-field-group__head {
+  font: inherit;
+  inline-size: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: start;
+}
+
+.lms-field-group__head:hover {
+  border-color: var(--color-primary);
+}
+
+.lms-field-group__head:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.lms-field-group__chevron {
+  margin-inline-start: auto;
+  transition: transform var(--dur-fast) var(--ease-standard);
+}
+
+.lms-field-group__chevron--open {
+  transform: rotate(0deg);
+}
+
+/* folded/collapsed arrow state: rotate -90 so it reads "openable" without
+ * implying a text direction (RTL/LTR-safe). */
+.lms-field-group__head[aria-expanded='false'] .lms-field-group__chevron {
+  transform: rotate(-90deg);
+}
+
+.lms-field-group__body {
+  display: grid;
+  gap: var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lms-field-group__chevron {
+    transition: none;
+  }
+}

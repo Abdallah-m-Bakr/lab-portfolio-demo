@@ -1,0 +1,8 @@
+# Keep the prod image build deterministic: the deps layer comes from `npm ci`
+# on the clean lockfile, so never leak the host's node_modules into the context.
+node_modules
+dist
+
+*.log
+npm-debug.log*
+.eslintcache

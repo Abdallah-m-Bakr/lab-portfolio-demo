@@ -1,0 +1,154 @@
+/* Navigation sidebar (DESIGN_SYSTEM §7): start-side, active primary tint,
+ * collapses to an icon rail below 1280px; mirrored by direction. */
+
+.lms-nav {
+  inline-size: var(--sidebar-width);
+  flex: none;
+  background: var(--color-surface);
+  border-inline-end: 1px solid var(--color-border);
+  padding-block: var(--space-4);
+  min-block-size: 100%;
+}
+
+.lms-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.lms-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  block-size: var(--size-control-md);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.lms-nav__link:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* Active item: primary tint per §7 (background wash + primary text/icon). */
+.lms-nav__link--active,
+.lms-nav__link--active:hover {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.lms-nav__link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.lms-nav__icon {
+  flex: none;
+}
+
+.lms-nav__text {
+  white-space: nowrap;
+}
+
+/* 1024–1279: icon rail (labels collapse; the accessible name is preserved
+ * because the text span is visually clipped — NOT display:none/aria-hidden —
+ * so it still participates in the a11y tree). */
+@media (max-width: 1279px) {
+  .lms-nav {
+    inline-size: 64px;
+  }
+
+  .lms-nav__link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .lms-nav__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* Below the 768 target floor (QA6 layout brief): the nav becomes a FIXED
+ * BOTTOM BAR — icons side by side, generous touch targets, an active state
+ * that stays obvious, and safe-area padding for notched phones. The shell
+ * gives .lms-main a matching bottom inset so nothing is ever covered. */
+@media (max-width: 767px) {
+  /* Single source of truth for the space the fixed bottom bar overlays:
+   * its own paint height (~61px: 52px link + 8px padding + 1px border) plus
+   * the device safe area. Consumers (.lms-main content inset, the fixed
+   * toast region) must read THIS var instead of re-declaring the constant,
+   * so nav + content + toasts can never drift apart again. */
+  :root {
+    --lms-bottom-nav-inset: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .lms-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    inline-size: 100%;
+    background: var(--color-surface);
+    border-inline-end: none;
+    border-block-start: 1px solid var(--color-border);
+    padding-block: var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom, 0px));
+    padding-inline: var(--space-1);
+    min-block-size: 0;
+    z-index: 40;
+    box-shadow: 0 -2px 8px rgb(0 0 0 / 8%);
+  }
+
+  .lms-nav__list {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: var(--space-1);
+    overflow-x: visible;
+  }
+
+  .lms-nav__item {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .lms-nav__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    block-size: auto;
+    min-block-size: 52px;
+    padding-inline: var(--space-1);
+    background: transparent;
+    border-radius: var(--radius-md);
+  }
+
+  .lms-nav__text {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    white-space: nowrap;
+    font-size: var(--font-size-xs, 0.75rem);
+    font-weight: var(--font-weight-medium);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-inline-size: 100%;
+  }
+}

@@ -1,0 +1,26 @@
+/* Spinner — transform-only rotation, reduced-motion aware. */
+
+.lms-spinner {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lms-spinner__glyph {
+  animation: lms-spin 700ms linear infinite;
+  color: var(--color-primary);
+}
+
+@keyframes lms-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lms-spinner__glyph {
+    animation: none;
+  }
+}

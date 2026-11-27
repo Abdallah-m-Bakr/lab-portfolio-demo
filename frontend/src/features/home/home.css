@@ -1,0 +1,198 @@
+/*
+ * Home dashboard (Phase 05) — layout/measures only; every color/spacing/
+ * radius/motion value consumes the shared tokens (tokens.css is the single
+ * source: tokens-only rule, no hex literals, logical properties so the grid
+ * mirrors in RTL automatically).
+ */
+
+/* ---- KPI grid ---- */
+.lms-home-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+.lms-kpi-card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.lms-kpi-card__label {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-small);
+}
+
+.lms-kpi-card__value {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--lh-h2);
+  font-variant-numeric: tabular-nums;
+}
+
+.lms-kpi-card__value--money {
+  /* Keep the currency label visually bound to the amount (DR-01). */
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.lms-kpi-card__currency {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-small);
+}
+
+/* ---- quick actions ---- */
+.lms-home-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  flex-wrap: wrap;
+}
+
+/* ---- visit chart ---- */
+.lms-home-chart {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.lms-home-chart__hint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--lh-small);
+}
+
+.lms-home-chart__bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  block-size: 120px;
+}
+
+.lms-home-chart__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  block-size: 100%;
+  min-inline-size: 0;
+  border-radius: var(--radius-md);
+  outline: none;
+}
+
+/* Wave FR-UX-002 (chart affordances): keyboard focus ring mirrors the input
+ * token, hover lifts the bar tint, and the count badge stays attached to the
+ * bar it counts (never floats away into the legend area). */
+.lms-home-chart__cell:hover .lms-home-chart__bar {
+  background: var(--color-primary);
+  filter: brightness(1.05);
+}
+
+.lms-home-chart__cell:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus);
+}
+
+.lms-home-chart__count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-tiny, 0.75rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.lms-home-chart__bar {
+  inline-size: 100%;
+  max-inline-size: 36px;
+  min-block-size: 2px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-primary);
+  transition: filter 120ms ease-out;
+}
+
+.lms-home-chart__bar--zero {
+  /* A truthful zero day: the neutral track color, exactly 2px. */
+  background: var(--color-tint-strong);
+}
+
+.lms-home-chart__day {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--lh-small);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Narrow-phone companion label: the day number only, hidden on wide screens.
+ * Below 620px the chart's 7 columns get tight — the weekday+month label is
+ * hidden and the short label takes over, so nothing overflows its cell. */
+.lms-home-chart__day-short {
+  display: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-tiny, 0.75rem);
+  line-height: var(--lh-small);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 620px) {
+  .lms-home-chart {
+    padding: var(--space-3);
+  }
+
+  .lms-home-chart__bars {
+    gap: var(--space-1);
+  }
+
+  .lms-home-chart__day {
+    display: none;
+  }
+
+  .lms-home-chart__day-short {
+    display: block;
+  }
+}
+
+/* ---- recent visits ---- */
+.lms-home-recent {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.lms-home-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 1024px) {
+  .lms-home-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lms-home-stack {
+  display: grid;
+  gap: var(--space-4);
+}

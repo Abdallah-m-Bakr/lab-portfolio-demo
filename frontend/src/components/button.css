@@ -1,0 +1,164 @@
+/* Button (DESIGN_SYSTEM §7). All colors via semantic tokens (NFR-UI-001);
+ * press motion = transform only, per §6. */
+
+.lms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--icon-gap);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform 80ms var(--ease-standard);
+}
+
+.lms-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lms-btn:disabled {
+  cursor: default;
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: transparent;
+}
+
+.lms-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* sizes */
+.lms-btn--sm {
+  block-size: var(--size-control-sm);
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-small);
+}
+
+.lms-btn--md {
+  block-size: var(--size-control-md);
+  padding-inline: var(--space-4);
+}
+
+.lms-btn--lg {
+  block-size: var(--size-control-lg);
+  padding-inline: var(--space-5);
+}
+
+/* variants — token colors only; DR-35 ramps keep every hover/press state
+ * inside the AA envelope (foreground never swaps — icon/text follow it). */
+.lms-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.lms-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.lms-btn--primary:active:not(:disabled) {
+  background: var(--color-primary-active);
+}
+
+.lms-btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+}
+
+.lms-btn--secondary:hover:not(:disabled) {
+  background: var(--color-secondary-hover);
+}
+
+.lms-btn--secondary:active:not(:disabled) {
+  background: var(--color-secondary-active);
+}
+
+.lms-btn--outline {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.lms-btn--outline:hover:not(:disabled) {
+  background: var(--color-tint);
+  border-color: var(--color-text-muted);
+}
+
+.lms-btn--outline:active:not(:disabled) {
+  background: var(--color-tint-strong);
+  border-color: var(--color-text-muted);
+}
+
+.lms-btn--danger {
+  background: var(--color-error);
+  color: var(--color-surface);
+}
+
+.lms-btn--danger:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+}
+
+.lms-btn--danger:active:not(:disabled) {
+  background: var(--color-danger-active);
+}
+
+.lms-btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.lms-btn--ghost:hover:not(:disabled) {
+  background: var(--color-tint);
+}
+
+.lms-btn--ghost:active:not(:disabled) {
+  background: var(--color-tint-strong);
+}
+
+/* loading: no layout jump — icon circled spinner spins via CSS transform */
+.lms-btn--loading {
+  min-inline-size: 96px;
+}
+
+.lms-btn__spinner {
+  animation: lms-spin 700ms linear infinite;
+}
+
+@keyframes lms-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lms-btn {
+    transition: none;
+  }
+
+  .lms-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  .lms-btn__spinner {
+    animation: none;
+  }
+}
+
+/* QA6 DR-74: print/PDF action pair — compact side-by-side controls. */
+.lms-printpdf-actions {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}

@@ -1,0 +1,95 @@
+/* PeriodPicker quick chips (wave FR-UX-001): compact token-styled toggles.
+ * The «تاريخ مخصص» chip reveals inline from/to date inputs ONLY while active
+ * (the fields are not in the DOM otherwise); active chip mirrors aria-pressed
+ * (also mirrored visually for keyboard users via the primary tint). */
+
+.lms-period-picker {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lms-period-picker__icon {
+  color: var(--color-text-muted, var(--color-text));
+}
+
+.lms-period-picker__chip {
+  font: inherit;
+  font-size: var(--font-size-sm, 0.875rem);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+.lms-period-picker__chip:hover {
+  border-color: var(--color-primary);
+}
+
+.lms-period-picker__chip--active,
+.lms-period-picker__chip[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Custom-mode revealed fields: one row of date inputs + clear affordance,
+ * wrapped in a bounded box so the toolbar never looks like the old permanent
+ * from/to pair (they disappear entirely when the chip is inactive). */
+.lms-period-picker__custom {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--space-2);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Export wave: each custom input sits in its own column under a small
+ * visible label («تاريخ البداية» / «تاريخ النهاية») — the label names the
+ * field on screen; the input keeps its composed accessible name. */
+.lms-period-picker__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lms-period-picker__field-label {
+  font-size: var(--font-size-small, 0.75rem);
+  line-height: var(--lh-small);
+  color: var(--color-text-muted, var(--color-text));
+}
+
+.lms-period-picker__date {
+  font: inherit;
+  font-size: var(--font-size-sm, 0.875rem);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.3rem 0.6rem;
+}
+
+.lms-period-picker__date:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.lms-period-picker__error {
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+  line-height: var(--lh-small);
+  margin: 0;
+  flex-basis: 100%;
+}
+
+/* Completion DR-70: the clear-filter affordance — a distinct quiet chip that
+ * exists ONLY while a filter is selected. */
+.lms-period-picker__chip--clear {
+  color: var(--color-error);
+  border-style: dashed;
+}

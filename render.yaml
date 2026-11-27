@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: abdallah-lab-demo-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://laboratory-management-system-seven.vercel.app

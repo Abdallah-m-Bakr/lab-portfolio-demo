@@ -1,0 +1,36 @@
+/* Payment feature styles — tokens only, no new colors (Phase 06 + wave-2). */
+
+/** Secondary add-method affordance: its own dashed block so it never
+ * competes with the operational [amount | method | paidAt] row. The name
+ * field stretches to one track and the add action rides on the input line. */
+.lms-payment-method__add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: end;
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Completion DR-68 — mixed-payment mode: the single/mixed toggle rides the
+ * shared chip styles; portions keep the DR-65 grid rhythm with the remove
+ * button collapsing to its own cell on narrow screens. */
+.lms-payment-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.lms-payment-mode__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lms-payment-portion {
+  align-items: end;
+}

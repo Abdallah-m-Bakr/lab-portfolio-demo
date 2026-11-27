@@ -1,0 +1,430 @@
+/*
+ * Visits screens (Phase 05) — measures/composition only; every color/spacing
+ * value consumes tokens.css (no literals here).
+ */
+
+.lms-visits-toolbar {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.lms-visits-toolbar .lms-daterange {
+  max-inline-size: min(480px, 100%);
+}
+
+/* totals band on the visit record */
+.lms-visit-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+
+.lms-visit-detail {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lms-visit-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* new-visit page: two-column composition on wide screens */
+.lms-visit-new {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lms-visit-editor {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lms-visit-editor__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .lms-visit-editor__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  /* the item NAME takes the full first line; price + remove share the next */
+  .lms-visit-editor__row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.lms-visit-inline-customer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Wave FR-UX-004/FR-UX-005: per-visit operational fields grid (visitAt +
+ * doctor + age) and the money row (manual total + first payment). */
+.lms-visit-operational {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lms-visit-operational--grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: start;
+}
+
+.lms-visit-operational--grid > * {
+  min-width: 0;
+}
+
+.lms-visit-operational--money {
+  margin-block-start: var(--space-3);
+  max-inline-size: min(420px, 100%);
+}
+/* Operator brief (new-visit money section): the approved manual total is a
+ * FULL-WIDTH standalone row under the first payment — override the 420px cap
+ * above (kept for any other legacy consumer of the class). */
+.lms-visit-new .lms-visit-operational--money {
+  max-inline-size: 100%;
+}
+
+/* Customer search experience (no dropdown): selectable result rows (name —
+ * phone), selected banner, and the in-search add-new entry. The fields pair
+ * lives in the QA6 two-row grid further below (50/50 rows). */
+
+.lms-visit-customer__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.lms-visit-customer__result {
+  font: inherit;
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: start;
+}
+
+.lms-visit-customer__result:hover {
+  border-color: var(--color-primary);
+}
+
+.lms-visit-customer__result:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.lms-visit-customer__result-name {
+  font-weight: var(--font-weight-medium);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.lms-visit-customer__result-phone {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lms-visit-customer__selected {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.lms-visit-customer__empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* First-payment fieldset inside the new-visit form (always visible; styling
+ * lives here in tokens — the JSX carries no inline decoration). */
+.lms-visit-paynow {
+  margin-block-start: var(--space-3);
+  /* the three payment fields need ≥632px to share ONE row on wide screens
+   * (3 × 200 min + 2 gaps); 720 cap leaves comfortable padding both sides */
+  max-inline-size: min(720px, 100%);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Optional patient-detail fold (wave-2 layout review): the collapse head
+ * aligns with the field-token visuals; the panel needs no extra box, the
+ * inline-start rail already ties it to its head. */
+.lms-visit-new .lms-field-group {
+  margin-block-start: var(--space-2);
+}
+
+/* Completion DR-69: the duplicate-phone advisory (and any other server
+ * warnings) returned beside a successful edit — a status, never an error. */
+.lms-customer-warnings {
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-warning);
+  font-weight: 600;
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* QA6 layout brief (2026-10-24): the customer section's TWO mandatory rows —
+ * row 1 name+phone 50/50, row 2 selected-customer 50/50 + system datetime.
+ * The section spans the card's full inline size so "50%" means 50% of the
+ * AVAILABLE row (operator brief), stacking to one column ≤640px. */
+.lms-visit-customer {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lms-visit-customer__fields,
+.lms-visit-customer__row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .lms-visit-customer__fields,
+  .lms-visit-customer__row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lms-visit-customer__selected-slot .lms-visit-customer__selected {
+  min-block-size: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.lms-visit-customer__selected--empty {
+  color: var(--color-text-muted);
+}
+
+.lms-visit-customer__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* The first-payment fieldset spans the FULL section width (inner container
+ * removed per the operator brief). */
+.lms-visit-paynow {
+  max-inline-size: 100%;
+}
+
+/* Operator layout brief: the doctor + the THREE small age fields share
+ * ONE row (doctor column wider; years/months/days compact). Wraps to
+ * doctor-full + age-trio at mid widths, stacks fully on phones. */
+.lms-visit-operational--agerow {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* ROW 1: doctor 50% | gender 50% */
+.lms-visit-operational--agerow__top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.lms-visit-operational--agerow__top > * {
+  min-width: 0;
+}
+
+/* ROW 2: ONE «العمر» heading row (full-span) above the three age fields;
+ * the trio then splits the FULL row width three equal ways. */
+.lms-visit-operational--agerow__bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.lms-visit-operational--agerow__bottom > * {
+  min-width: 0;
+}
+
+/* «العمر» heading: its own slim row above the trio. */
+.lms-visit-agegroup__heading {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.lms-visit-operational--agerow > * {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .lms-visit-operational--agerow__top,
+  .lms-visit-operational--agerow__bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .lms-visit-operational--agerow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Gender radio group (operator brief): two native radios fill the gender
+ * column as equal-width control pills — same height/border rhythm as the
+ * doctor Input beside them; the checked option gets the primary highlight
+ * (progressive enhancement via :has(); unfallback = plain inputs). */
+.lms-visit-gender__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-block-size: var(--size-control-md);
+  align-items: stretch;
+}
+
+.lms-visit-gender__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  margin: 0;
+  inline-size: 100%;
+  min-block-size: var(--size-control-md);
+  padding-inline: var(--space-3);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.lms-visit-gender__option:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+}
+
+.lms-visit-gender__option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.lms-visit-gender__option input[type='radio'] {
+  accent-color: var(--color-primary);
+  inline-size: 16px;
+  block-size: 16px;
+  cursor: pointer;
+}
+
+.lms-visit-gender__option input[type='radio']:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* «الباقي» live display beside the approved manual total (50/50). The
+ * value box FILLS its grid half with the same Input surface rhythm, and
+ * the shared outstanding chip stretches across it (styled HERE only —
+ * the shared chip class stays untouched for every other consumer). */
+.lms-visit-money-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.lms-visit-money-row > .lms-field {
+  min-width: 0;
+}
+
+.lms-visit-money-row__value {
+  margin: 0;
+  inline-size: 100%;
+  min-block-size: var(--size-control-md);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-lg, 1rem);
+}
+
+.lms-visit-money-row__value > .lms-outstanding {
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--size-control-md);
+  border-radius: var(--radius-md);
+}
+
+.lms-visit-money-row__muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg, 1rem);
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--size-control-md);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 640px) {
+  .lms-visit-money-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* «تفاصيل الدفع المختلط» — the two-portion split rides INSIDE the
+ * first-payment fieldset, visually nested one rail deeper. */
+.lms-visit-mixed {
+  margin-block-start: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lms-visit-mixed__sum {
+  margin: 0;
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.lms-visit-mixed__sum--ok {
+  color: var(--color-success, var(--color-secondary));
+}

@@ -1,0 +1,122 @@
+/* ConfirmDialog (DESIGN_SYSTEM §7): overlay 60% black (--color-overlay),
+ * surface radius 12, max-w 480px. Motion per §6: fade + scale 0.98→1 in
+ * (200ms standard), out 120ms exit; reduced-motion → instant. All colors
+ * from semantic tokens (NFR-UI-001). */
+
+.lms-dialog__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-overlay);
+  animation: lms-overlay-in var(--dur-base) var(--ease-standard);
+}
+
+.lms-dialog__overlay--closing {
+  animation: lms-overlay-out var(--dur-fast) var(--ease-exit);
+}
+
+.lms-dialog {
+  inline-size: min(480px, calc(100vw - var(--space-4) * 2));
+  max-block-size: calc(100vh - var(--space-4) * 2);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-5);
+  animation: lms-dialog-in var(--dur-base) var(--ease-standard);
+}
+
+.lms-dialog--closing {
+  animation: lms-dialog-out var(--dur-fast) var(--ease-exit);
+}
+
+.lms-dialog__title {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lms-dialog__body {
+  margin: 0;
+  color: var(--color-text);
+  line-height: var(--lh-body);
+  /* uniform vertical rhythm for every dialog form (field shells + hints +
+   * actions keep ONE gap token — wave-2 layout review) */
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lms-dialog__actions {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.lms-dialog__spacer {
+  padding-inline-start: var(--space-2);
+  inline-size: var(--space-6);
+  flex: 1;
+}
+
+/* Layout = [Confirm …spacer… Cancel]: Confirm at inline-start (left in LTR /
+ * right in RTL), Cancel trailing at the end edge. No extra rules needed. */
+
+@keyframes lms-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lms-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lms-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lms-dialog-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+body.lms-dialog-scroll-lock {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lms-dialog__overlay,
+  .lms-dialog {
+    animation: none;
+  }
+}

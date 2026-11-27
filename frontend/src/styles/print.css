@@ -1,0 +1,142 @@
+/*
+ * Print layout (Phase 07 — FR-REPORT-008 / DESIGN_SYSTEM §9.7): paper shows
+ * exactly the data the operator already sees — nothing foreign and nothing
+ * hidden-with-secrets. Navigation (topbar + side nav + report tabs), filter
+ * cards, refresh spinners and pagination footers print nothing; section
+ * headings, the applied-range note, tables and the labeled aggregates stay,
+ * and long tables repeat their header row on every page.
+ *
+ * The theme is token-driven (`data-theme` on <html>); ThemeProvider flips to
+ * the light set for `beforeprint` so dark backgrounds never print as heavy
+ * ink (token-pure — no hex overrides here).
+ *
+ * Export-wave entry: the «طباعة» action prints the SAME pre-sliced export
+ * document as «تنزيل PDF» — one `.lms-export__page` section per sheet — so
+ * both pipelines are slices of one document by construction (A-16/DR-74):
+ * `use-export` runs `paginateExportDoc()` for BOTH modes, and this sheet
+ * below reproduces the PDF geometry: A4 portrait, the same 8mm margins, the
+ * document laid out at its measured 1160px width and scaled by the exact
+ * PDF factor (0.6325 = 194mm printable / 1160px) via `zoom`, so column
+ * metrics, wraps and page breaks match the downloaded file rather than
+ * drifting with a re-flow at paper width.
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  .lms-topbar,
+  .lms-nav,
+  .lms-nav-toggle,
+  .lms-report-tabs,
+  .lms-report-filters,
+  .lms-search-toolbar,
+  .lms-visits-toolbar,
+  .lms-customers-toolbar,
+  .lms-report-refresh,
+  .lms-pagination,
+  .lms-print-hide {
+    display: none !important;
+  }
+
+  /* Sticky shells/frozen headers turn into static flow for pagination. */
+  .lms-shell__body,
+  .lms-table-wrap,
+  .lms-table__th {
+    position: static !important;
+    max-block-size: none !important;
+    overflow: visible !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .lms-table__row {
+    break-inside: avoid;
+  }
+
+  .lms-table {
+    break-inside: auto;
+    inline-size: 100%;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+
+  /* Links lose their affordance on paper; the visible text carries the data. */
+  a::after {
+    content: '';
+  }
+
+  /* DR-74: the PDF/print action pair NEVER appears on paper. (Export wave
+   * fix: this rule previously lived OUTSIDE the media query and hid the pair
+   * on screen too — it belongs to paper only.) */
+  .lms-printpdf-actions {
+    display: none !important;
+  }
+
+  /* ---- Export document: printing the pre-sliced pages --------------------
+   * Default: the portaled export root prints nothing (manual Ctrl+P keeps
+   * printing the live page). While `html.lms-export-printing` is set, the
+   * export document becomes the ONLY visible content (#root hides) and each
+   * `.lms-export__page` section is laid out as what it already is: one A4
+   * sheet of the printed PDF plan.
+   *
+   * Whole tables never carry `break-inside: avoid` — that rule pushed an
+   * entire (multi-screen) table block to a fresh sheet, printing the title
+   * alone on page one with a dead gap below it (the reported defect). The
+   * rows are kept whole per-row instead, and sections are sliced by the
+   * measurement pass, never by a monolith avoidance. */
+
+  .lms-export-root {
+    display: none !important;
+  }
+
+  html.lms-export-printing .lms-export-root {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    /* Paper = the download-PDF geometry exactly: fixed measured width (one
+     * px under 1160 so sub-pixel rounding cannot spawn an overflow sheet)
+     * scaled by the exact PDF factor. Browsers without `zoom` fall back to
+     * auto-width paper layout — same structure, slightly larger glyphs.
+     * KEEP 1159px + 0.6325 in sync with print-pdf.ts
+     * (PRINT_MEASURE_WIDTH_PX / PRINT_MEASURE_ZOOM): the measurement pass
+     * lays the flat document out under these very values, so the plan's row
+     * heights are the print-true ones (fractional-zoom re-wrap cannot drift
+     * paper slices away from the PDF plan). */
+    inline-size: 1159px !important;
+    zoom: 0.6325;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact; /* zebra/header backgrounds print even
+        when the user leaves "Background graphics" unchecked */
+  }
+
+  html.lms-export-printing #root {
+    display: none !important;
+  }
+
+  /* One export section = one sheet: no 24px screen-stacking margin may leak
+   * onto paper, and each following section starts on a fresh page — exactly
+   * where the PDF plan breaks. `break-before` (not `break-after`) keeps the
+   * LAST section from spawning a trailing blank sheet. */
+  html.lms-export-printing .lms-export__page + .lms-export__page {
+    margin-block-start: 0 !important;
+    break-before: page;
+  }
+
+  /* Small units stay whole: each summary row, each table row. Whole BLOCKS
+   * (a table of any length) fragment freely — per-row avoidance plus the
+   * pre-sliced sections are what keep rows uncut. */
+  html.lms-export-printing .lms-export__kv-row {
+    break-inside: avoid;
+  }
+
+  html.lms-export-printing .lms-export__table tr {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,149 @@
+/*
+ * Export document styling (export wave): the paper view rendered by
+ * ExportDocument. DELIBERATELY theme-token-free — explicit light values, not
+ * var(--color-*), so a PDF/print snapshot from a dark-mode screen is the
+ * same white paper as from a light one (the PDF path rasterizes the live
+ * clone; tokens would bake the dark palette in). Typography still rides the
+ * app's font tokens (identical in both themes).
+ *
+ * Layout mirrors the on-screen table identity: same column order and header
+ * wording, zebra rows, tabular numerals end-aligned via logical properties
+ * so RTL/LTR mirror exactly like the screen tables.
+ */
+
+.lms-export-root {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -30000px;
+  inline-size: 1160px;
+  background: #ffffff;
+  color: #16202b;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lms-export__doc,
+.lms-export__page {
+  background: #ffffff;
+}
+
+/* ---- Document header (title + applied-filter meta) ---------------------- */
+
+.lms-export__header {
+  margin-block-end: 14px;
+  padding-block-end: 10px;
+  border-block-end: 2px solid #16202b;
+}
+
+.lms-export__title {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lms-export__meta {
+  margin: 0 0 2px;
+  font-size: 12px;
+  color: #46566a;
+}
+
+/* ---- Blocks ------------------------------------------------------------- */
+
+.lms-export__block + .lms-export__block {
+  margin-block-start: 16px;
+}
+
+.lms-export__block-caption {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Label/value summaries — one line per entry, value end-aligned. */
+.lms-export__kv {
+  margin: 0;
+  border: 1px solid #cdd7e1;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: #f7fafc;
+}
+
+.lms-export__kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 3px;
+}
+
+.lms-export__kv-row + .lms-export__kv-row {
+  border-block-start: 1px solid #e3eaf1;
+}
+
+.lms-export__kv-label {
+  margin: 0;
+  color: #46566a;
+}
+
+.lms-export__kv-value {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lms-export__note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #46566a;
+}
+
+/* ---- Tables ------------------------------------------------------------- */
+
+.lms-export__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.lms-export__table--fixed {
+  table-layout: fixed;
+}
+
+.lms-export__th {
+  background: #e9eff5;
+  border: 1px solid #c3cfdb;
+  padding: 6px 8px;
+  text-align: start;
+  font-size: 12px;
+  font-weight: 700;
+  color: #22303f;
+}
+
+.lms-export__td {
+  border: 1px solid #d6dee7;
+  padding: 5px 8px;
+  vertical-align: top;
+}
+
+.lms-export__row:nth-child(even) .lms-export__td {
+  background: #f6f9fb;
+}
+
+.lms-export__cell--numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- PDF page sections --------------------------------------------------- */
+
+.lms-export__page + .lms-export__page {
+  margin-block-start: 24px;
+}
+
+.lms-export__page-foot {
+  margin: 10px 0 0;
+  font-size: 10px;
+  color: #7a8798;
+  text-align: end;
+}

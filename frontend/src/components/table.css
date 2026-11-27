@@ -1,0 +1,108 @@
+/* Table (DESIGN_SYSTEM §7): 12px muted header, 44px rows, hover, money cells
+ * end-aligned + tabular numerals, logical direction mirroring. */
+
+.lms-table-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  /* QA6 layout fix: EVERY table wrapper scrolls horizontally on narrow
+   * screens (the operator observed home NOT scrolling while /visits did —
+   * the sticky variant had overflow:auto but the base clipped). Vertical
+   * overflow stays clipped so rows never leak past the rounded corners. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-inline-size: 0;
+}
+
+.lms-table-wrap--sticky {
+  max-block-size: 480px;
+  overflow: auto;
+}
+
+/* Shell around the sticky split: owns the chrome (border/radius/background)
+ * while the inner --sticky wrap owns ONLY the capped scroll. The footer as a
+ * direct shell child stays outside the cap, always fully visible. */
+.lms-table-shell {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  min-inline-size: 0;
+}
+
+.lms-table-shell .lms-table-wrap {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.lms-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body);
+  line-height: var(--lh-body);
+}
+
+.lms-table__th {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  text-align: start;
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-surface);
+  white-space: nowrap;
+}
+
+.lms-table-wrap--sticky .lms-table__th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.lms-table__td {
+  padding-block: 0;
+  padding-inline: var(--space-4);
+  block-size: var(--size-row);
+  color: var(--color-text);
+  text-align: start;
+  border-block-end: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+/* Single-line cells: action-only labels (the «فتح» open-record links, visit
+   references) never wrap into their narrow columns — the operator's read of
+   an intact label beats a forced-fit wrap. */
+.lms-nowrap {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.lms-table__row:last-child .lms-table__td {
+  border-block-end: none;
+}
+
+.lms-table__row:hover .lms-table__td {
+  background: var(--color-surface-hover);
+}
+
+.lms-table--zebra tbody tr:nth-child(odd) .lms-table__td {
+  background: color-mix(in srgb, var(--color-surface-hover) 50%, var(--color-surface));
+}
+
+.lms-table--zebra tbody tr:nth-child(odd):hover .lms-table__td {
+  background: var(--color-surface-hover);
+}
+
+/* Money/numeric columns: end-aligned, tabular figures (DR-16). */
+.lms-table__cell--numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.lms-table__footer {
+  padding: var(--space-3) var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}

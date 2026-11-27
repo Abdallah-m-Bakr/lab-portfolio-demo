@@ -1,0 +1,108 @@
+/* Global base styles — Phase 04. Component-specific styles live next to their
+ * components; tokens come from theme/tokens.css; fonts from theme/fonts.ts.
+ * Layout uses logical properties only so RTL/LTR mirror (DESIGN_SYSTEM §4).
+ * Colors only via tokens (NFR-UI-001). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--lh-body);
+  font-weight: var(--font-weight-regular);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Every interactive element keeps a visible focus ring (§8). */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Anchor color: Phase 08 A-14 finding — UA-default blue #0000EE fails contrast
+ * on dark surfaces; the link token (alias of the approved --color-info pair)
+ * keeps ≥ 4.5:1 in both themes. */
+a {
+  color: var(--color-link);
+}
+
+/* Tabular numerals for figures and money (§3, DR-16). */
+.lms-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Screen-reader-only helper (labels, statuses, captions). */
+.lms-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared interactive hover/focus states — intentionally scoped to the
+ * icon-button control: a global `.lms-btn:hover` here loads (same specificity)
+ * AFTER button.css (main.tsx imports App before this file) and stomped every
+ * variant hover into one light fill with white text (contrast 1.23:1) — the
+ * user-reported hover bug. Variant hover/active rules live ONLY in button.css. */
+.lms-icon-button:hover:not(:disabled) {
+  background: var(--color-tint);
+}
+
+.lms-icon-button:active:not(:disabled) {
+  background: var(--color-tint-strong);
+}
+
+.lms-btn:focus-visible,
+.lms-icon-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Icon-only control variant (DESIGN_SYSTEM §10): 36×36px square, currentColor
+ * glyph or flag centered; keyboard focus and hover inherit from .lms-btn. */
+.lms-icon-button {
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+}
+
+/* Vendored flag glyph (4:3). Intrinsic national artwork colors are exempt from
+ * the semantic-token color rule (DESIGN_SYSTEM §10); the hairline border keeps
+ * light flag areas visible against light surfaces. */
+.lms-flag {
+  display: block;
+  width: 20px;
+  height: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+}

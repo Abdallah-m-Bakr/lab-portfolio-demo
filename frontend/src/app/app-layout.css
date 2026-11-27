@@ -1,0 +1,123 @@
+/* AppLayout (TASK §4.5): topbar (brand + status + toggles), start sidebar
+ * (Navigation), routed outlet. Logical properties only — RTL/LTR mirror. */
+
+.lms-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.lms-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.lms-topbar__brand {
+  font-size: var(--font-size-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.lms-topbar__controls {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.lms-shell__body {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.lms-main {
+  flex: 1;
+  min-inline-size: 0;
+  padding: var(--space-5);
+}
+
+.lms-main__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+
+/* Below the desktop floor: the body must STACK (toolbar above content).
+ * A flex-row would hand the full width to the 100%-inline-size nav and
+ * collapse .lms-main to zero — the reviewer-observed horizontal-overflow
+ * regression at ≤767px (page overscroll ~276px). Column layout at the same
+ * breakpoint the toolbar mode engages. */
+@media (max-width: 767px) {
+  .lms-shell__body {
+    flex-direction: column;
+  }
+
+  /* The fixed bottom nav overlays the flow: reserve its height (+ safe area)
+   * so page actions and save buttons are never covered (QA6 layout brief).
+   * The value is owned by navigation.css (.lms-bottom-nav-inset) — the nav's
+   * real paint height plus the device safe area. */
+  .lms-main {
+    padding-block-end: var(--lms-bottom-nav-inset, calc(72px + env(safe-area-inset-bottom, 0px)));
+  }
+}
+
+.lms-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.lms-status-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+
+.lms-status--ok .lms-status-dot {
+  background: var(--color-success);
+}
+
+.lms-status--down .lms-status-dot {
+  background: var(--color-error);
+}
+
+/* Backend reachable but its database dependency is degraded/unknown (DR-40): */
+.lms-status--degraded .lms-status-dot {
+  background: var(--color-warning);
+}
+
+@media (max-width: 640px) {
+  .lms-topbar {
+    flex-wrap: wrap;
+    padding: var(--space-3);
+  }
+
+  .lms-topbar__brand {
+    font-size: var(--font-size-h3);
+    line-height: var(--lh-h3);
+  }
+
+  /* Tighten all sides EXCEPT block-end: a `padding` shorthand here would
+   * override the ≤767px rule above (same specificity, later in the file) and
+   * silently erase the bottom-nav reservation on real phones (≤640px) — the
+   * measured regression that left «إنشاء الزيارة» / pagination controls
+   * behind the fixed bar. Longhands keep the shared bottom inset intact. */
+  .lms-main {
+    padding-block-start: var(--space-4);
+    padding-inline: var(--space-4);
+  }
+}

@@ -1,0 +1,39 @@
+/* PaginationFooter (Phase 07 — TASK §4.6 shared footer): tokens only. */
+
+.lms-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-1);
+  flex-wrap: wrap;
+}
+
+.lms-pagination__info {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lms-pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.lms-pagination__size-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.lms-pagination__size-select {
+  inline-size: auto;
+  min-inline-size: 72px;
+  padding-block: var(--space-1);
+}
+
+@media (max-width: 640px) {
+  .lms-pagination__size {
+    margin-inline-start: 0;
+  }
+}

@@ -1,0 +1,755 @@
+{
+  "app": {
+    "title": "Laboratory Management System",
+    "apiStatus": "Server status"
+  },
+  "status": {
+    "checking": "Checking…",
+    "ok": "Connected",
+    "down": "Unreachable",
+    "dbDown": "Up — database unreachable",
+    "dbUnknown": "Up — database state unknown"
+  },
+  "lang": {
+    "switchToAr": "Switch to Arabic language",
+    "switchToEn": "Switch to English language"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "customers": "Customers",
+    "visits": "Visits",
+    "searchAnalyses": "Analysis search",
+    "reports": "Reports"
+  },
+  "page": {
+    "home": {
+      "title": "Home",
+      "subtitle": "Today's quick figures"
+    },
+    "customers": {
+      "title": "Customers",
+      "subtitle": "Customer list and visit history"
+    },
+    "newVisit": {
+      "title": "New visit",
+      "subtitle": "Register a visit with analysis line items"
+    },
+    "searchAnalyses": {
+      "title": "Analysis search",
+      "subtitle": "Search analysis line items within a period"
+    },
+    "reports": {
+      "title": "Reports",
+      "subtitle": "Period reports and remaining balances"
+    },
+    "visits": {
+      "title": "Visits",
+      "subtitle": "Visit list with an optional period filter"
+    }
+  },
+  "pending": {
+    "title": "This screen is built in a later phase",
+    "desc": "This is a temporary scaffold from Phase 04 (design system); the actual domain screens are implemented in Phases 05+ per the approved plan."
+  },
+  "home": {
+    "kpis": {
+      "customers": "Customers",
+      "visitsToday": "Visits today",
+      "analyses": "Analyses (30 days)",
+      "collectedToday": "Collected today",
+      "collectedInRange": "Collected in 30 days",
+      "outstanding": "Remaining balances"
+    },
+    "kpisHint": "Through end of today",
+    "quickActions": {
+      "title": "Quick actions",
+      "newVisit": "New visit",
+      "viewVisits": "View all visits"
+    },
+    "recent": {
+      "title": "Latest visits",
+      "visitAt": "Visit time",
+      "customer": "Customer",
+      "age": "Age",
+      "doctor": "Doctor",
+      "items": "Recorded analyses",
+      "total": "Total (EGP)",
+      "paid": "Paid (EGP)",
+      "outstanding": "Remaining (EGP)",
+      "viewAll": "View all visits"
+    },
+    "chart": {
+      "title": "Visits in the last 7 days",
+      "valueAria": "Visits on {{day}}: {{count}}",
+      "empty": "No visits in the last seven days"
+    },
+    "refresh": "Refresh"
+  },
+  "customersScreen": {
+    "searchLabel": "Name or phone contains",
+    "searchPlaceholder": "Type part of a name or phone number",
+    "addButton": "New customer",
+    "table": {
+      "name": "Name",
+      "phone": "Phone",
+      "createdAt": "Added at",
+      "actions": "Actions"
+    },
+    "openDetail": "Open customer record",
+    "form": {
+      "createTitle": "New customer",
+      "editTitle": "Edit customer",
+      "name": "Name",
+      "phone": "Phone",
+      "save": "Save",
+      "saving": "Saving…",
+      "closeLabel": "Close"
+    },
+    "warnings": {
+      "duplicatePhone": "Saved; heads-up: the same phone is also registered for: {{names}} — a save is never rejected for shared phones.",
+      "other": "Server advisories after saving: {{keys}}"
+    },
+    "delete": {
+      "title": "Confirm customer deletion",
+      "body": "Customer \"{{name}}\" will be permanently deleted. A customer with recorded visits cannot be deleted.",
+      "confirm": "Delete"
+    },
+    "toasts": {
+      "created": "Customer created",
+      "updated": "Customer updated",
+      "deleted": "Customer deleted"
+    },
+    "detail": {
+      "back": "Back to customers",
+      "edit": "Edit details",
+      "remove": "Delete customer",
+      "newVisitCta": "Register a visit for this customer",
+      "history": "Visit history",
+      "noVisits": "No visits recorded for this customer yet"
+    }
+  },
+  "visitsScreen": {
+    "filter": {
+      "quickPeriods": "Quick periods"
+    },
+    "table": {
+      "visitAt": "Visit time",
+      "customer": "Customer",
+      "age": "Age",
+      "doctor": "Doctor",
+      "items": "Analyses",
+      "total": "Total (EGP)",
+      "paid": "Paid (EGP)",
+      "outstanding": "Remaining (EGP)",
+      "open": "View"
+    },
+    "new": {
+      "customerSection": "Visit details",
+      "customerNameField": "Customer name",
+      "customerPhoneField": "Customer phone number",
+      "customerSearchPlaceholder": "Search part of the customer name…",
+      "customerPhonePlaceholder": "or a part of the phone number…",
+      "searchHint": "Server-side search by part of the name OR phone number",
+      "customerIdleHint": "Search by part of a name or phone number, then pick from the matched results.",
+      "searching": "Searching…",
+      "loadingCustomer": "Loading the customer record…",
+      "results": "Customer search results",
+      "resultAria": "Select customer {{name}} — {{phone}}",
+      "noCustomerFound": "No customer matches this data — you can start adding a new customer.",
+      "selectedCustomer": "Selected customer",
+      "changeCustomer": "Change customer",
+      "createInline": "Add a new customer",
+      "inlineConfirmTitle": "Add a new customer — confirm",
+      "inlineConfirmBody": "A new customer record is created only after your explicit confirmation.",
+      "inlineConfirmSubmit": "Confirm and create the customer",
+      "inlineConfirmInfo": "A customer record holds only the name and phone; age and the treating doctor are recorded on THIS visit below.",
+      "visitAtAutoNote": "The visit time is recorded automatically at creation and cannot be edited later.",
+      "doctorName": "Treating doctor name",
+      "doctorNameHelper": "Required - recorded on THIS visit only (max 255 chars)",
+      "patientAge": "Patient age",
+      "patientAgeHelper": "Optional, in years (0–150) — recorded on THIS visit only",
+      "itemsSection": "Analysis line items",
+      "itemName": "Analysis / item name",
+      "itemPrice": "Price (EGP all-inclusive)",
+      "addItem": "+ Add item",
+      "removeItem": "Remove item",
+      "itemsTotal": "Visit total",
+      "itemsHint": "Item price is all-inclusive; the price is OPTIONAL — leave it empty for a deliberately unpriced item that stays out of the derived total.",
+      "priceOptionalHint": "Optional — empty means an unpriced item",
+      "manualTotal": "Approved manual total",
+      "manualTotalHelper": "Optional — when entered it becomes the approved visit total instead of the priced sum",
+      "payNowSection": "First payment with visit creation",
+      "optionalPatientGroup": "Additional details (optional — collapsible)",
+      "payNowAlwaysHint": "This section is always visible — leave the amount empty to create the visit without a payment, or enter a partial/full payment.",
+      "payNowPaidAtHelper": "Defaults to now",
+      "payNowHint": "Leave the amount empty to create the visit without a payment, or enter a partial or full payment.",
+      "submit": "Create visit",
+      "creating": "Creating…",
+      "submitGuardHint": "Saving locks while in flight; a re-submit can never create a second visit (one request key per attempt).",
+      "sectionCustomer": "Patient details",
+      "sectionVisit": "Visit details",
+      "sectionItems": "Analysis line items",
+      "sectionMoney": "Amounts & payments",
+      "noCustomerSelected": "No patient selected yet — search by name or phone, or create a new patient.",
+      "itemsFixHint": "Fix the flagged line items first (every row needs a name; prices must be valid money).",
+      "selectedCustomerField": "Selected patient",
+      "visitAtReadOnly": "Date & time",
+      "visitAtReadOnlyHelper": "Filled automatically — display only, cannot be edited.",
+      "paidAtReadOnlyHelper": "The payment time is stamped automatically at save — display only, cannot be edited.",
+      "mixedDetailsTitle": "Mixed payment details",
+      "mixedHint": "Split the first-payment amount across TWO or THREE different payment methods — the amounts must sum exactly to the first-payment total.",
+      "mixedAmountLabel1": "First amount",
+      "mixedMethodLabel1": "First payment method",
+      "mixedAmountLabel2": "Second amount",
+      "mixedMethodLabel2": "Second payment method",
+      "mixedMethodsDiffer": "Choose two DIFFERENT payment methods — the same method cannot be used twice.",
+      "mixedSumMismatch": "The amounts sum ({{actual}}) must equal the first-payment amount ({{expected}}) EXACTLY.",
+      "mixedFixHint": "Complete the mixed payment details first: every amount is required, the methods must differ, and the sum must equal the first payment.",
+      "searchGuide": "Type the customer's name OR phone number to search for an existing customer — if you cannot find them, you can add them as a new customer.",
+      "mixedAmountLabel3": "Third amount",
+      "mixedMethodLabel3": "Third payment method",
+      "mixedAddThird": "+ Add a third payment method",
+      "mixedRemoveThird": "Remove the third payment method",
+      "searchFieldsMark": "Either field is enough to search, both are required to add, and you can search with both.",
+      "patientAgeYears": "Years",
+      "patientAgeMonths": "Months",
+      "patientAgeDays": "Days",
+      "patientAgeHelperNew": "Required — enter at least one of years, months or days.",
+      "ageAllZero": "Enter the age: at least one of years, months or days.",
+      "remainingTitle": "Remaining",
+      "remainingHelper": "Updates automatically = approved total − paid amount.",
+      "remainingUnavailable": "Price at least one item or enter a manual total to see the remaining.",
+      "genderLabel": "Gender",
+      "genderPlaceholder": "Select gender…",
+      "genderRequired": "Select the patient gender.",
+      "ageGroupLabel": "Age"
+    },
+    "detail": {
+      "back": "Back to visits",
+      "customer": "Customer",
+      "visitAtLabel": "Visit time",
+      "createdAt": "Recorded at",
+      "doctorName": "Treating doctor",
+      "patientAge": "Patient age",
+      "notRecorded": "Not recorded",
+      "itemsSection": "Analysis line items",
+      "item": "Item",
+      "price": "Price (EGP)",
+      "unpriced": "Unpriced",
+      "totals": "Totals",
+      "paid": "Paid",
+      "outstanding": "Remaining",
+      "editOperational": "Edit visit details",
+      "manualTotalEditHelper": "The entered total is approved as-is (over or under the priced sum); emptying the field while an approved total exists clears it and re-derives from prices.",
+      "paymentsSection": "Recorded payments",
+      "paymentsEmpty": "No payments recorded on this visit",
+      "paymentAt": "Date",
+      "paymentMethod": "Method",
+      "paymentAmount": "Amount (EGP)",
+      "editItems": "Edit items",
+      "editItemsTitle": "Edit analysis line items",
+      "editItemsWarning": "Saving replaces ALL visit items with the set below; emptying an item's price makes it unpriced and drops it from the derived total.",
+      "editVisitAt": "Edit visit time",
+      "delete": "Delete visit",
+      "deleteTitle": "Confirm visit deletion",
+      "deleteBody": "The visit and its items will be permanently deleted. A visit with recorded payments or settlements cannot be deleted.",
+      "newPaymentDisabledHint": "Payments UI arrives in Phase 06 — this control is not available yet",
+      "addPayment": "Add payment",
+      "itemAdded": "Item added",
+      "confirmEditItems": "Save items",
+      "cancel": "Cancel",
+      "newPaymentZeroHint": "Visit fully paid — no remaining balance for a new payment.",
+      "settlementsSection": "Settlements (approved balance reduction)",
+      "settlementsHint": "An operator-approved amount that reduces the remaining balance WITHOUT counting as collected cash — settlements never appear under payments.",
+      "settlementsEmpty": "No settlements recorded on this visit",
+      "addSettlement": "Add settlement",
+      "settlementAt": "Date",
+      "settlementAmount": "Amount (EGP)",
+      "settlementNote": "Note (optional)",
+      "settlementNoteHelper": "Free-form description, up to 255 chars, shown with the settlement.",
+      "settlementMaxHint": "Maximum for this settlement: the current remaining {{amount}} EGP.",
+      "settlementDeleteTitle": "Delete settlement",
+      "settlementDeleteBody": "Settlement of {{amount}} EGP will be deleted and the server recomputes the remaining immediately. This action cannot be undone.",
+      "editCustomerSection": "Patient record (shared across visits)",
+      "customerReflectNote": "A name/phone correction updates the patient record itself and therefore reflects on ALL its linked visits.",
+      "editVisitSection": "Visit details (THIS visit only)",
+      "editItemsSection": "Analysis line items",
+      "editFinancialSection": "Approved total",
+      "customerEditConfirmTitle": "Confirm patient-record update",
+      "customerEditConfirmBody": "The patient record «{{name}} — {{phone}}» will be updated, reflecting on every visit linked to it. Continue?",
+      "gender": "Gender"
+    },
+    "toasts": {
+      "created": "Visit created",
+      "updated": "Visit updated",
+      "deleted": "Visit deleted"
+    },
+    "actions": {
+      "newVisit": "New visit"
+    }
+  },
+  "pagination": {
+    "pageInfo": "Page {{page}} of {{totalPages}}",
+    "prev": "Previous",
+    "next": "Next",
+    "prevAria": "Previous page",
+    "nextAria": "Next page",
+    "navAria": "List pagination",
+    "pageSizeLabel": "Rows per page"
+  },
+  "dialog": {
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "toast": {
+    "dismiss": "Dismiss notification"
+  },
+  "button": {
+    "loading": "Working…",
+    "print": "Print",
+    "downloadPdf": "Download PDF"
+  },
+  "input": {
+    "requiredMark": "required",
+    "optionalMark": "optional"
+  },
+  "search": {
+    "clear": "Clear text"
+  },
+  "dateRange": {
+    "from": "From date",
+    "to": "To date",
+    "clear": "Clear range",
+    "presetToday": "Today",
+    "presetLast7": "Last 7 days",
+    "presetThisMonth": "This month",
+    "presetThisYear": "This year",
+    "presetCustom": "Custom dates",
+    "orderError": "\"From date\" must be on or before \"To date\"",
+    "appliedRange": "Applied period: {{from}} to {{to}}",
+    "appliedAllTime": "Applied period: all dates",
+    "startLabel": "Start date",
+    "endLabel": "End date"
+  },
+  "exportDoc": {
+    "visitsTitleRange": "Visits report from {{from}} to {{to}}",
+    "visitsTitleAll": "Visits report — all dates",
+    "presetPeriod": "Period: {{preset}} ({{from}} to {{to}})",
+    "generatedAt": "Generated at: {{at}}",
+    "rowsCount": "Rows: {{count}}",
+    "empty": "No data matching the current filters",
+    "rowCapNote": "Export limited to the first {{count}} matching rows",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+  "totalsBand": {
+    "visitTotal": "Visit total",
+    "paid": "Paid (payments)",
+    "settled": "Settled (settlements)",
+    "outstanding": "Remaining",
+    "partialChip": "Unresolved",
+    "manualChip": "Manually entered total",
+    "partialHint": "The total is unresolved: some items are unpriced and no manual total is approved — the server rejects any payment until pricing completes or a manual total is approved.",
+    "outstandingDueTitle": "An unpaid remaining balance",
+    "outstandingSettledTitle": "No remaining balance"
+  },
+  "globalSearch": {
+    "idleHint": "Type at least two characters and the same query also surfaces customers, visits and payments.",
+    "categoryEmpty": "No matches in this category.",
+    "matching": "{{count}} match(es) — showing {{shown}}",
+    "customers": {
+      "heading": "Customers",
+      "name": "Name",
+      "phone": "Phone",
+      "added": "Added at"
+    },
+    "visits": {
+      "heading": "Visits",
+      "visitAt": "Visit time",
+      "customer": "Customer",
+      "total": "Total",
+      "doctor": "Doctor / analyses"
+    },
+    "analyses": {
+      "heading": "Analysis line items",
+      "name": "Analysis",
+      "price": "Price",
+      "visitAt": "Visit date",
+      "customer": "Customer",
+      "unpriced": "Unpriced"
+    },
+    "payments": {
+      "heading": "Payments",
+      "paidAt": "Payment date",
+      "customer": "Customer",
+      "method": "Method",
+      "amount": "Amount"
+    }
+  },
+  "routeError": {
+    "description": "An unexpected fault crashed this screen. Reload tries again; go-home bypasses the broken screen.",
+    "reload": "Reload the page",
+    "reloadSoft": "Retry without reloading",
+    "goHome": "Back to home"
+  },
+  "table": {
+    "empty": "No data to display"
+  },
+  "errors": {
+    "generic": "An unexpected error occurred. Please try again.",
+    "network": "Could not reach the server. Make sure the service is running, then retry.",
+    "loadFailedTitle": "Failed to load data",
+    "loadFailedDesc": "The server could not be reached. Try again.",
+    "retry": "Retry",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist, or the link is incorrect.",
+    "notFoundBack": "Go back to the previous page",
+    "notFoundHome": "Back to home"
+  },
+  "currency": {
+    "label": "EGP"
+  },
+  "api": {
+    "NOT_FOUND": "The record was not found",
+    "VALIDATION_ERROR": "Check the entered data and try again",
+    "UNKNOWN_FIELD": "Unexpected field in the request",
+    "REQUIRED": "This field is required",
+    "NAME_REQUIRED": "The name is required",
+    "INVALID_TYPE": "The value type is invalid",
+    "INVALID_LENGTH": "The value length is out of range",
+    "INVALID_FORMAT": "The value format is invalid",
+    "INTERNAL_ERROR": "An internal server error occurred",
+    "REQUEST_TOO_LARGE": "The request body is too large",
+    "NETWORK_ERROR": "Could not reach the server. Make sure the service is running, then retry.",
+    "RELATED_RECORDS_EXIST": "Cannot delete: related records exist",
+    "CUSTOMER_NOT_FOUND": "The customer was not found",
+    "DUPLICATE_PHONE": "This phone number is already registered for another customer",
+    "VISIT_NOT_FOUND": "The visit was not found",
+    "PAYMENT_NOT_FOUND": "The payment was not found",
+    "VISIT_AT_FUTURE": "A visit cannot be recorded with a future date",
+    "PAID_AT_FUTURE": "A payment cannot be recorded with a future date",
+    "LINE_ITEMS_EMPTY": "At least one analysis line item is required",
+    "VISIT_CUSTOMER_NOT_FOUND": "The referenced customer does not exist",
+    "VISIT_OVERPAID": "This amount would exceed the visit total: recordings (payments + settlements) after adding it would reach {{occupied}} of the {{visitTotal}} total — the edit was rejected and nothing changed",
+    "MONEY_MALFORMED": "Malformed money value",
+    "MONEY_NEGATIVE": "Money values cannot be negative",
+    "MONEY_NOT_POSITIVE": "The value must be greater than zero",
+    "MONEY_EXCEEDS_MAX": "The value exceeds the allowed maximum",
+    "PAYMENT_AMOUNT_NOT_POSITIVE": "The payment amount must be greater than zero",
+    "PAYMENT_EXCEEDS_BALANCE": "The paid total would exceed the visit total. Maximum allowed: {{maxAllowed}}",
+    "PAYMENT_METHOD_NOT_FOUND": "The selected payment method does not exist",
+    "INVALID_INSTANT": "The date/time format is invalid",
+    "DATE_RANGE_INCOMPLETE": "Both range boundaries must be provided together",
+    "DATE_RANGE_INVALID_INSTANT": "An invalid date inside the range bounds",
+    "DATE_RANGE_ORDER": "The range start must not be after its end",
+    "DAYS_INCOMPLETE": "Exactly seven day boundaries must be provided for the chart",
+    "DAYS_INVALID_TYPE": "The day boundaries are missing or malformed",
+    "DATABASE_UNAVAILABLE": "Database unreachable — retry once it is running",
+    "PAYMENT_METHOD_NAME_TAKEN": "A payment method already exists with this name.",
+    "PAYMENT_METHOD_NAME_REQUIRED": "Enter a payment-method name.",
+    "PAYMENT_METHOD_NAME_LENGTH": "Payment-method name is too long (max 64 chars).",
+    "PATIENT_AGE_INVALID": "Invalid age: each part is a non-negative integer (years 0..150, months 0..11, days 0..30) with at least one positive value.",
+    "DOCTOR_NAME_LENGTH": "Treating doctor name is too long (max 255 chars).",
+    "VISIT_TOTAL_UNRESOLVED": "The visit total is unresolved (unpriced items) — a payment cannot be recorded until pricing completes or a manual total is approved.",
+    "MANUAL_TOTAL_BOUNDS": "The manual total value is invalid — enter an amount within the allowed money bounds.",
+    "CLIENT_REQUEST_ID_LENGTH": "The create-request key is invalid (max 64 chars, no spaces).",
+    "SEARCH_QUERY_REQUIRED": "Enter the search text.",
+    "SEARCH_QUERY_LENGTH": "The search text must be 2 to 64 characters.",
+    "SEARCH_CATEGORY": "Unknown search category.",
+    "ADJUSTMENT_AMOUNT_NOT_POSITIVE": "The settlement amount must be greater than zero.",
+    "ADJUSTMENT_EXCEEDS_BALANCE": "The settlement exceeds the remaining balance. Maximum allowed: {{maxAllowed}}",
+    "PAYMENT_SPLIT_INVALID": "The mixed-payment shape is invalid — a single method cannot ride along a split, and the split must be a non-empty bounded list.",
+    "PAYMENT_SPLIT_SUM_MISMATCH": "The mixed-payment portions must sum EXACTLY to the transaction amount. Expected: {{expected}} — submitted: {{actual}}",
+    "PHONE_FORMAT": "An Egyptian mobile number must be 11 digits starting with 010, 011, 012 or 015 (+20 / 0020 forms accepted).",
+    "PHONE_LENGTH": "The phone length is invalid (max 32 characters).",
+    "NAME_LENGTH": "The name is too long (max 255 characters).",
+    "NAME_INVALID": "The name must start with a letter and contain at least one letter (digits/punctuation allowed after the first character).",
+    "PHONE_REQUIRED": "The phone number is required.",
+    "PAYMENT_SPLIT_COUNT": "A mixed first payment on visit creation splits across two or three different methods — received {{actual}} portions, allowed {{expected}}.",
+    "PAYMENT_SPLIT_DUPLICATE_METHODS": "The two sub-payment methods must be DIFFERENT — the same method ({{methodCode}}) cannot be used twice.",
+    "DOCTOR_NAME_REQUIRED": "The treating doctor's name is required to create the visit.",
+    "GENDER_INVALID": "Invalid gender value — allowed values are male or female."
+  },
+  "showcase": {
+    "heading": "Design-system showcase",
+    "intro": "Development page to verify every design-system primitive in both directions (ar/en) and both themes (light/dark). Hidden from the sidebar.",
+    "note": "This page remains part of Phase 04 and does not start any domain screen.",
+    "sections": {
+      "buttons": "Buttons",
+      "inputs": "Inputs",
+      "select": "Selects",
+      "dateRange": "Date range",
+      "dialog": "Confirmation dialog",
+      "toast": "Toasts",
+      "table": "Tables",
+      "states": "States (loading/empty/error)",
+      "tokens": "Fonts and token colors"
+    },
+    "demo": {
+      "openDialog": "Open confirmation dialog",
+      "dialogTitle": "Confirm the action",
+      "dialogBody": "A demo action runs on confirm; cancel (Esc or overlay click) leaves no change.",
+      "openDangerDialog": "Open danger confirmation dialog",
+      "dialogDangerTitle": "Confirm deletion",
+      "dialogDangerBody": "The demo record will be deleted permanently. Initial focus sits on the Cancel button per spec.",
+      "triggers": {
+        "success": "Success toast",
+        "warning": "Warning toast",
+        "error": "Error toast",
+        "info": "Info toast"
+      },
+      "toasts": {
+        "success": "Saved successfully (demo)",
+        "warning": "Demo warning notification",
+        "error": "A demo action failed",
+        "info": "Demo information note"
+      },
+      "selectLabel": "Payment method (demo)",
+      "selectOptionOne": "Cash",
+      "selectOptionTwo": "InstaPay",
+      "selectOptionThree": "Vodafone Cash",
+      "inputLabel": "Customer name (demo)",
+      "inputHelper": "Optional helper line under the field",
+      "inputErrorLabel": "Customer name with error (demo)",
+      "inputError": "This field is required (demo)",
+      "searchLabel": "Search (demo)",
+      "searchPlaceholder": "Search by name or phone…",
+      "tableColumns": {
+        "customer": "Customer",
+        "date": "Visit date",
+        "total": "Total",
+        "status": "Status"
+      },
+      "tableRows": {
+        "one": "Omar Ali",
+        "two": "Ahmed Mahmoud",
+        "three": "Salma Hassan",
+        "paid": "Paid",
+        "partial": "Partially paid",
+        "unpaid": "Unpaid"
+      },
+      "tableFooter": "Pagination-ready footer (20 rows per page default) — demo",
+      "cardTitle": "Demo card",
+      "cardBody": "Demo body inside a card with 12px radius and token borders.",
+      "emptyTitle": "No visits yet",
+      "emptyDesc": "The visit log appears here after the first visit is added (demo).",
+      "emptyAction": "New visit",
+      "errorTitle": "Failed to load data",
+      "errorDesc": "The server could not be reached. Try again.",
+      "moneyLabel": "Demo amount",
+      "dateLabel": "Demo date",
+      "fontSampleAr": "Arabic font: نظام إدارة المختبر — 1234.56 جنيه",
+      "fontSampleEn": "English font: Laboratory Management System — 1234.56 EGP",
+      "fontNote": "IBM Plex Sans Arabic covers Arabic text and Inter covers Latin text — locally bundled, zero external network requests.",
+      "colorPrimary": "Primary",
+      "colorSuccess": "Success",
+      "colorWarning": "Warning",
+      "colorError": "Error",
+      "colorAccent": "Accent",
+      "colorInfo": "Info"
+    }
+  },
+  "payments": {
+    "dialog": {
+      "createTitle": "Record payment",
+      "editTitle": "Edit payment",
+      "amountLabel": "Amount",
+      "amountInvalid": "Enter a valid amount greater than zero (max 2 decimals).",
+      "outstandingHint": "Remaining: {{amount}} EGP",
+      "outstandingHintAmountUnknown": "Enter the first payment's amount — the server validates it against the visit total inside the same operation.",
+      "methodLabel": "Payment method",
+      "methodPlaceholder": "Choose a payment method…",
+      "methodRequired": "Choose a payment method.",
+      "paidAtLabel": "Payment date",
+      "paidAtInvalid": "Enter a valid date.",
+      "nameLabel": "Add new method",
+      "nameHelper": "Operator-facing method name (up to 64 chars).",
+      "nameRequired": "Enter a payment-method name.",
+      "nameLength": "Payment-method name is too long (max 64 chars).",
+      "modeLabel": "Payment shape",
+      "modeSingle": "Single method",
+      "modeMixed": "Mixed",
+      "addPortion": "Add another method",
+      "removePortion": "Remove portion {{index}}",
+      "portionAmountLabel": "Portion {{index}} amount",
+      "portionMethodLabel": "Portion {{index}} method",
+      "splitRemaining": "Remaining to allocate: {{amount}} EGP",
+      "splitBalanced": "Fully allocated — portions equal the amount",
+      "splitSumMismatch": "Portions must sum EXACTLY to the amount — {{amount}} EGP remaining",
+      "addMethod": "Add method",
+      "methodsEmpty": "No payment methods are registered yet — add one from the section below.",
+      "methodsEmptyNewVisit": "No payment methods are registered in the system yet — add one from the payment dialog on the visit page, or create the visit without a first payment.",
+      "methodsLoadFailed": "Payment methods could not be loaded — please try again.",
+      "confirmCreate": "Confirm record",
+      "confirmEdit": "Confirm edit",
+      "amountRequiredWithMethod": "Enter the payment amount or clear the method — a method without an amount is never sent."
+    },
+    "table": {
+      "actions": "Actions"
+    },
+    "row": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "delete": {
+      "title": "Delete payment",
+      "body": "The payment of {{amount}} EGP will be deleted, and its amount returns to the remaining balance. This action cannot be undone. This action cannot be undone.",
+      "confirm": "Delete"
+    }
+  },
+  "reportsScreen": {
+    "title": "Reports",
+    "subtitle": "Collections and remaining balances over date ranges.",
+    "tabs": {
+      "overview": "Operational overview",
+      "collections": "Collections",
+      "outstanding": "Remaining",
+      "visits": "Visits in period",
+      "analyses": "Analyses report"
+    },
+    "overview": {
+      "heading": "Operational overview of a period",
+      "axisHint": "One period, every figure under its OWN labeled axis: visits (visitAt), collections (paidAt), and period operations.",
+      "quickPeriods": "Quick periods",
+      "visitAxis": "Visit axis (visit date)",
+      "visitCount": "Visit count",
+      "totalBilled": "Total billed",
+      "totalPaid": "Paid",
+      "totalSettled": "Settled (settlements)",
+      "totalOutstanding": "Remaining",
+      "paymentAxis": "Collections axis (payment date)",
+      "totalCollected": "Collected in the period",
+      "paymentAxisNote": "This figure is computed on the paidAt axis alone — never a summary of visit-dated payments under another heading.",
+      "operations": "Period operations",
+      "newCustomers": "New customers",
+      "distinctAnalyses": "Distinct analyses",
+      "itemsCount": "Analysis items",
+      "unpricedItems": "Unpriced items",
+      "revenueTotal": "Revenue of the PRICED items only",
+      "topAnalyses": "Top analyses in the period",
+      "wholeSetNote": "Note: the remaining total across ALL visits (unfiltered) is {{amount}} — if it differs from the window remaining above, that is expected: the window only counts its own visits."
+    },
+    "analyses": {
+      "heading": "Analyses report (by visit date)",
+      "axisHint": "Date axis: the visit date (visitAt) — one row per analysis with its count and PRICED-only revenue.",
+      "quickPeriods": "Quick periods",
+      "empty": "No analysis items in this period.",
+      "columns": {
+        "name": "Analysis",
+        "count": "Count",
+        "pricedCount": "Priced count",
+        "revenue": "Revenue"
+      },
+      "totals": {
+        "distinctAnalyses": "Distinct analyses",
+        "itemsCount": "Total items",
+        "unpricedItems": "Unpriced items (excluded from revenue)",
+        "revenueTotal": "Total priced revenue"
+      }
+    },
+    "collections": {
+      "heading": "Collected (by payment date)",
+      "axisHint": "Date axis: the payment date (paidAt) — never conflated with visit details.",
+      "quickPeriods": "Quick periods",
+      "total": "Total collected",
+      "empty": "No payments in this period.",
+      "columns": {
+        "paidAt": "Payment date",
+        "customer": "Customer",
+        "visit": "Visit",
+        "method": "Method",
+        "amount": "Amount"
+      },
+      "rangeHint": "Pick a period (optional) then apply."
+    },
+    "outstanding": {
+      "heading": "Remaining balance (visits not fully paid)",
+      "axisHint": "Date axis: the visit date (visitAt) — the filter is optional.",
+      "quickPeriods": "Quick periods",
+      "total": "Total remaining",
+      "empty": "No visits with a remaining balance in this period.",
+      "columns": {
+        "visitAt": "Visit date",
+        "customer": "Customer",
+        "visit": "Visit",
+        "total": "Visit total",
+        "paid": "Paid",
+        "settled": "Settled",
+        "outstanding": "Remaining"
+      },
+      "matching": "Matching visits: {{count}}",
+      "includeFullyPaid": "Include fully-paid visits"
+    },
+    "visits": {
+      "heading": "Visits recorded in a period (by visit date)",
+      "axisHint": "Date axis: the visit date (visitAt) — never the payment date axis (paidAt).",
+      "quickPeriods": "Quick periods",
+      "empty": "No visits in this period.",
+      "columns": {
+        "visitAt": "Visit date",
+        "customer": "Customer",
+        "analyses": "Analyses",
+        "total": "Visit total",
+        "paid": "Paid",
+        "settled": "Settled",
+        "outstanding": "Remaining"
+      },
+      "aggregates": {
+        "visitCount": "Visit count",
+        "totalBilled": "Total billed (visits)",
+        "totalPaid": "Paid against visits",
+        "totalSettled": "Settled (settlements)",
+        "totalOutstanding": "Remaining in period (visits)"
+      }
+    },
+    "actions": {
+      "apply": "Apply",
+      "clear": "Clear period"
+    }
+  },
+  "searchScreen": {
+    "searchLabel": "Search analyses, customers and visits",
+    "searchPlaceholder": "Analysis, customer, phone, visit id, or amount…",
+    "searchNotePrefix": "Search text",
+    "quickPeriods": "Quick periods",
+    "total": "Total price of the matching PRICED analyses",
+    "matching": "Matching analyses: {{count}}",
+    "unpriced": "Unpriced",
+    "unpricedMatching": "Of them, {{count}} item(s) have no price — excluded from the total, never zero-substituted.",
+    "empty": "No analyses match.",
+    "visitsCaption": "Visits matching the search",
+    "visitsEmpty": "No visits contain ALL the requested analyses.",
+    "rangeNeedsQuery": "A date range is selected — enter a search text first to show analysis results.",
+    "multiHint": "To search for more than one analysis together, separate the names with a SPACED dash — for example CBC - Urea. Results then appear in the EXISTING visits table: one row per visit holding ALL the requested analyses. A tight dash (cbc-urea) keeps working as a line-item search on zero hits.",
+    "columns": {
+      "name": "Analysis",
+      "price": "Price",
+      "visitAt": "Visit date",
+      "customer": "Customer",
+      "paid": "Paid (visit)",
+      "outstanding": "Remaining (visit)"
+    }
+  },
+  "validation": {
+    "phoneInvalidChars": "This field accepts digits, + - ( ) and spaces only.",
+    "phoneTooLong": "The number is longer than 11 digits — review it.",
+    "phoneBadPrefix": "Wrong prefix — Egyptian mobile numbers start with 010, 011, 012 or 015.",
+    "phoneIncomplete": "The number is incomplete — 11 digits required (or an equivalent +20 form).",
+    "phoneInvalid": "The mobile number is invalid.",
+    "nameStartsDigit": "The name must start with a letter, not a digit.",
+    "nameNeedsLetter": "The name must contain at least one letter.",
+    "moneyInvalidChars": "The amount accepts digits and a single decimal point only.",
+    "moneyInvalid": "The amount shape is invalid — at most two decimal places.",
+    "noteTooLong": "The note is too long (max 255 characters).",
+    "ageComponentDigits": "Enter non-negative whole numbers only.",
+    "ageComponentMax": "The value exceeds this part's maximum."
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  }
+}
